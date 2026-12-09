@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
@@ -48,6 +49,12 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
   immutable: true,
 }));
 
+// Static frontend build (for production single-domain hosting)
+const publicDir = path.join(__dirname, '../public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+}
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({
@@ -66,6 +73,17 @@ app.use('/api/news', newsRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/proposals', proposalRoutes);
+
+// SPA fallback for React Router routes
+const indexHtmlPath = path.join(publicDir, 'index.html');
+if (fs.existsSync(indexHtmlPath)) {
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(indexHtmlPath);
+  });
+}
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {
