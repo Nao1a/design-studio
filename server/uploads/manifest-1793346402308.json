@@ -1,0 +1,12 @@
+{
+  "background_color": "#f8f9fa",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Journal your day",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Journal",
+  "start_url": "/",
+  "theme_color": "#003a35",
+  "description": "Personal AI Assistant and Engineering Vault"
+}
