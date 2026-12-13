@@ -26,11 +26,28 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB
-await connectDB();
+const dbState = {
+  status: 'connecting',
+  error: null,
+};
 
-// Seed initial content and default admin
-await seedInitialDatabase();
+async function initializeDatabase() {
+  const result = await connectDB();
+  if (result.ok) {
+    dbState.status = 'connected';
+    dbState.error = null;
+    await seedInitialDatabase();
+  } else {
+    dbState.status = 'error';
+    dbState.error = result.error;
+  }
+}
+
+initializeDatabase().catch((err) => {
+  dbState.status = 'error';
+  dbState.error = err.message;
+  console.error(`[Startup DB Error] ${err.message}`);
+});
 
 // Performance: Response compression (gzip / deflate)
 app.use(compression());
@@ -60,6 +77,9 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
     service: 'AAU Biomedical Design Studio Backend API',
+    db: dbState.status,
+    dbError: dbState.error,
+    hasMongoUri: Boolean(process.env.MONGODB_URI),
     timestamp: new Date().toISOString(),
   });
 });
