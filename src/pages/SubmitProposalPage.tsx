@@ -51,7 +51,7 @@ export const SubmitProposalPage: React.FC = () => {
               Member Account Verification
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
-              To utilize the studio's prototyping cleanroom, 3D micro-printers, and faculty guidance, studio members must sign up their account and have it verified by the administrator.
+              Register for a member account. Once the studio administrator verifies it, you can submit a proposal and request equipment.
             </p>
           </div>
 

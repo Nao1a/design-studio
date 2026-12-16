@@ -24,7 +24,6 @@ const projectSchema = new mongoose.Schema(
       default: 'Prototyping',
     },
     imagePlaceholder: { type: String, default: '' },
-    gradient: { type: String, default: 'from-sky-500/20 to-blue-600/30' },
     patentId: { type: String, default: '' },
     leadInvestigator: { type: String, default: '' },
     isFeatured: { type: Boolean, default: true },

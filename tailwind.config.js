@@ -27,7 +27,7 @@ export default {
           300: '#7cd4fd',  // soft sky
           400: '#36bfed',  // clean cerulean
           500: '#0086c9',  // clinical mid-blue
-          600: '#026aa2',  // surgical precision blue (authoritative, non-vibecoded)
+          600: '#026aa2',  // surgical precision blue
           700: '#005482',  // deep clinical cobalt
           800: '#003d61',  // deep institutional navy
           900: '#002842',  // midnight medical navy
@@ -42,9 +42,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Space Grotesk', 'Outfit', 'Plus Jakarta Sans', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['Source Sans 3', 'system-ui', 'sans-serif'],
+        display: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['ui-monospace', 'Consolas', 'monospace'],
       },
       boxShadow: {
         'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02)',

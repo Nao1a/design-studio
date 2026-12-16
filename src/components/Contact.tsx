@@ -18,21 +18,7 @@ const socialIconMap: Record<string, React.FC<{ className?: string }>> = {
 
 export const Contact: React.FC = () => {
   const { siteContent } = useSiteData();
-  const contactData = siteContent?.contact || {
-    badge: 'Get in Touch',
-    headline: 'Initiate a Research Collaboration or Clinical Inquiry',
-    subheadline: 'Connect with our team of biomedical engineers, surgeons, and investigators.',
-    email: 'biomedical.studio@aau.edu.et',
-    phone: '+251 11 123 4567',
-    address: 'AAU Institute of Technology (AAiT), King George VI St, Addis Ababa, Ethiopia',
-    labLocation: 'Block 4, 3rd Floor, Biomaterials & Prototyping Cleanroom',
-    officeHours: 'Mon – Fri: 08:30 – 17:30 EAT',
-    socials: [
-      { name: 'Linkedin', url: 'https://linkedin.com', icon: 'Linkedin' },
-      { name: 'Mail', url: 'mailto:biomedical.studio@aau.edu.et', icon: 'Mail' },
-      { name: 'Telegram', url: 'https://t.me', icon: 'Telegram' },
-    ],
-  };
+  const contactData = siteContent.contact;
 
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,6 +39,7 @@ export const Contact: React.FC = () => {
         message: formData.message,
       });
 
+      if (!res?.success) throw new Error('Unable to submit your inquiry. Please email us directly.');
       setEmailDispatched(!!res.emailNotified);
       setSubmitted(true);
     } catch (err: any) {
@@ -74,12 +61,8 @@ export const Contact: React.FC = () => {
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
         {/* Header */}
         <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 mb-4 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-800">{contactData.badge || 'Get in Touch'}</p>
-          </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-4">
-            {contactData.headline}
-          </h2>
+          <p className="section-label">{contactData.badge}</p>
+          <h2 className="section-title mb-4">{contactData.headline}</h2>
           <p className="text-lg text-slate-500 leading-relaxed">
             {contactData.subheadline}
           </p>
@@ -88,7 +71,7 @@ export const Contact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl p-8 lg:p-10 bg-white border border-slate-200/80 shadow-xs">
+            <div className="rounded-sm p-5 sm:p-8 lg:p-10 bg-white border border-slate-200/80 shadow-xs">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -98,14 +81,15 @@ export const Contact: React.FC = () => {
                   <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-slate-900 mb-2">Message Dispatched</h3>
+                  <h3 className="font-display font-bold text-2xl text-slate-900 mb-2">{emailDispatched ? 'Message sent' : 'Inquiry saved'}</h3>
                   <p className="text-base text-slate-600 max-w-sm mx-auto mb-2 leading-relaxed">
-                    Thank you, {formData.name || 'there'}. Your inquiry has been logged in the studio database and forwarded to our lab administrative email.
+                    {emailDispatched ? (
+                      <>Thank you, {formData.name}. Your inquiry was sent to {contactData.email}.</>
+                    ) : (
+                      <>The team can read your inquiry in the dashboard, but the email notification failed. You can also <a className="text-sky-700 underline" href={`mailto:${contactData.email}`}>email us directly</a>.</>
+                    )}
                   </p>
-                  <p className="text-xs text-slate-400 mb-6">
-                    {emailDispatched ? '✓ Direct email notification dispatched' : '✓ Studio admin notified'}
-                  </p>
-                  <button onClick={handleReset} className="px-7 py-3 rounded-lg bg-slate-900 text-white text-base font-medium hover:bg-slate-800 transition-colors">
+                  <button onClick={handleReset} className="px-7 py-3 rounded-sm bg-slate-900 text-white text-base font-medium hover:bg-slate-800 transition-colors">
                     Send Another Message
                   </button>
                 </motion.div>
@@ -125,7 +109,7 @@ export const Contact: React.FC = () => {
                         type="text" id="name" required placeholder="Your full name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-lg bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none"
+                        className="w-full px-4 py-3.5 rounded-sm bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none"
                       />
                     </div>
                     <div>
@@ -134,18 +118,18 @@ export const Contact: React.FC = () => {
                         type="email" id="email" required placeholder="you@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-lg bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none"
+                        className="w-full px-4 py-3.5 rounded-sm bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-base font-medium text-slate-700 mb-2">Subject / Field</label>
+                    <label htmlFor="subject" className="block text-base font-medium text-slate-700 mb-2">Subject</label>
                     <input
                       type="text" id="subject" placeholder="e.g. Research Partnership / Clinical Trial Inquiry"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-lg bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none"
+                      className="w-full px-4 py-3.5 rounded-sm bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none"
                     />
                   </div>
 
@@ -156,13 +140,13 @@ export const Contact: React.FC = () => {
                       placeholder="Tell us about your project, medical device inquiry, or clinical collaboration..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-lg bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none resize-y"
+                      className="w-full px-4 py-3.5 rounded-sm bg-[#f8fafc] border border-slate-200 text-slate-900 placeholder:text-slate-400 text-base focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all outline-none resize-y"
                     />
                   </div>
 
                   <button
                     type="submit" disabled={isSubmitting}
-                    className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-slate-900 text-white text-base font-medium hover:bg-slate-800 transition-all disabled:opacity-50 cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-slate-900 text-white text-base font-medium hover:bg-slate-800 transition-all disabled:opacity-50 cursor-pointer shadow-xs"
                   >
                     {isSubmitting ? (
                       <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /><span>Sending Inquiry...</span></>
@@ -183,11 +167,11 @@ export const Contact: React.FC = () => {
                 { icon: Phone, label: 'Phone', value: contactData.phone },
                 { icon: MapPin, label: 'Location', value: contactData.address, sub: contactData.labLocation },
                 { icon: Clock, label: 'Hours', value: contactData.officeHours },
-              ].map(({ icon: Icon, label, value, href, isLink, sub }) => (
+              ].filter(item => item.value).map(({ icon: Icon, label, value, href, isLink, sub }) => (
                 <div key={label} className="flex items-start gap-4">
                   <Icon className="w-5 h-5 text-sky-600 mt-1 shrink-0" />
                   <div>
-                    <p className="text-sm text-slate-400 uppercase tracking-wide mb-0.5">{label}</p>
+                    <p className="text-sm text-slate-600 uppercase tracking-wide mb-0.5">{label}</p>
                     {isLink ? (
                       <a href={href} className="text-base font-medium text-slate-900 hover:text-sky-600 transition-colors">{value}</a>
                     ) : (
@@ -207,7 +191,7 @@ export const Contact: React.FC = () => {
                     const Icon = socialIconMap[social.icon] || Mail;
                     return (
                       <a key={social.name} href={social.url} target="_blank" rel="noopener noreferrer"
-                        className="p-3 rounded-lg bg-white text-slate-500 hover:text-slate-900 border border-slate-200 hover:border-slate-300 transition-colors"
+                        className="p-3 rounded-sm bg-white text-slate-500 hover:text-slate-900 border border-slate-200 hover:border-slate-300 transition-colors"
                         aria-label={social.name}
                       >
                         <Icon className="w-5 h-5" />

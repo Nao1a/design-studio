@@ -63,13 +63,13 @@ export const NewsPage: React.FC = () => {
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 mb-4 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-800">Studio Dispatches & Science</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-800">Biomedical Design Studio</p>
           </div>
           <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight mb-4">
-            News, Research & Breakthroughs
+            Studio news
           </h1>
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed">
-            Follow the latest clinical trial milestones, research publications, prototype updates, and community dispatches from our Addis Ababa biomedical cleanrooms.
+            Updates from our students, mentors and committees.
           </p>
         </div>
 
@@ -117,9 +117,9 @@ export const NewsPage: React.FC = () => {
         {!loading && filteredArticles.length === 0 && (
           <div className="py-20 text-center bg-white rounded-2xl border border-slate-200/80 p-8">
             <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-            <h3 className="font-display font-semibold text-xl text-slate-800 mb-1">No articles found</h3>
+            <h3 className="font-display font-semibold text-xl text-slate-800 mb-1">{articles.length ? "No articles found" : "No news published yet"}</h3>
             <p className="text-slate-500 text-sm max-w-md mx-auto">
-              We couldn't find any articles matching your search query or filter. Try choosing another category or clearing your search.
+              {articles.length > 0 && "Try a different category or clear your search."}
             </p>
           </div>
         )}
@@ -135,7 +135,7 @@ export const NewsPage: React.FC = () => {
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
                 className="group flex flex-col bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-sky-300 transition-all"
               >
-                {/* Cover Image or Gradient Placeholder */}
+                {/* Cover Image or Placeholder */}
                 <div className="relative h-48 w-full bg-slate-900 overflow-hidden">
                   {article.coverImage ? (
                     <img

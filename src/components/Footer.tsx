@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import studioLogo from '../assets/logo.jpeg';
 
 export const Footer: React.FC = () => {
-  const { siteContent } = useSiteData();
+  const { siteContent, projects } = useSiteData();
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
@@ -30,8 +30,8 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap gap-6 text-sm font-medium text-slate-600">
-            {siteContent.navigation?.links?.map((link) => (
-              <a key={link.label} href={link.href} className="hover:text-sky-600 transition-colors">
+            {siteContent.navigation?.links?.filter(link => link.href !== "#projects" || projects.length > 0).map((link) => (
+              <a key={link.label} href={`/${link.href}`} className="hover:text-sky-600 transition-colors">
                 {link.label}
               </a>
             ))}

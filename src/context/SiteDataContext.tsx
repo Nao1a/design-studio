@@ -46,7 +46,7 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }));
       }
 
-      if (fetchedProjects.status === 'fulfilled' && Array.isArray(fetchedProjects.value) && fetchedProjects.value.length > 0) {
+      if (fetchedProjects.status === 'fulfilled' && Array.isArray(fetchedProjects.value)) {
         // Map MongoDB projects into frontend Project format if needed
         const mappedProjects: Project[] = fetchedProjects.value.map((p: any) => ({
           id: p._id || p.id,
@@ -59,7 +59,6 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           metrics: p.metrics || [],
           status: p.status,
           imagePlaceholder: p.imagePlaceholder || '',
-          gradient: p.gradient || 'from-sky-500/10 via-blue-500/5 to-transparent',
           patentId: p.patentId,
           leadInvestigator: p.leadInvestigator || '',
         }));

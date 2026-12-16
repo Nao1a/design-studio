@@ -1,8 +1,16 @@
 import express from 'express';
 import { SiteContent } from '../models/SiteContent.js';
 import { protect, requireAdmin } from '../middleware/auth.js';
+import { studioEmail } from '../utils/mailer.js';
 
 const router = express.Router();
+
+function applyStudioAddress(contact) {
+  contact.email = studioEmail;
+  for (const link of contact.socials || []) {
+    if (link.icon === 'Mail' || link.url?.startsWith('mailto:')) link.url = 'mailto:' + studioEmail;
+  }
+}
 
 // @route GET /api/content
 // @desc  Get site content (public)
@@ -12,6 +20,7 @@ router.get('/', async (req, res) => {
     if (!content) {
       content = await SiteContent.create({});
     }
+    applyStudioAddress(content.contact);
     res.json(content);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -34,6 +43,7 @@ router.put('/', protect, requireAdmin, async (req, res) => {
       if (req.body.footer) content.footer = { ...content.footer, ...req.body.footer };
     }
 
+    applyStudioAddress(content.contact);
     const updated = await content.save();
     res.json(updated);
   } catch (error) {

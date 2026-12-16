@@ -69,7 +69,15 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
 // Static frontend build (for production single-domain hosting)
 const publicDir = path.join(__dirname, '../public');
 if (fs.existsSync(publicDir)) {
-  app.use(express.static(publicDir));
+  app.use(express.static(publicDir, {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      } else if (/\.(glb|gltf|woff2|wasm|js|css|jpeg|jpg|png|svg)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+      }
+    },
+  }));
 }
 
 // Health check
@@ -118,6 +126,5 @@ app.listen(PORT, () => {
   console.log(` AAU Biomedical Design Studio Backend API`);
   console.log(` Running on: http://localhost:${PORT}`);
   console.log(` Health: http://localhost:${PORT}/api/health`);
-  console.log(` Default Admin: ${process.env.ADMIN_DEFAULT_EMAIL || 'admin@aau-designstudio.edu.et'}`);
   console.log(`======================================================\n`);
 });

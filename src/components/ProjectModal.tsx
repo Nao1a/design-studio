@@ -53,8 +53,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               alt={project.title}
               className="absolute inset-0 w-full h-full object-cover"
             />
-            {/* Gradient Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-slate-950/10 pointer-events-none" />
+            <div className="absolute inset-0 bg-slate-950/60 pointer-events-none" />
 
             {/* Top Badges */}
             <div className="relative z-10 p-5 flex items-center justify-between gap-2">

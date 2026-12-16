@@ -2,6 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer components {
+  .section-label {
+    @apply flex items-center gap-3 mb-5 font-semibold text-sm uppercase tracking-[0.14em] text-sky-700;
+  }
+  .section-label::before {
+    content: '';
+    @apply h-0.5 w-8 bg-sky-700;
+  }
+  .section-title {
+    @apply font-display font-medium text-4xl sm:text-5xl lg:text-[3.45rem] leading-[1.06] tracking-tight text-slate-900;
+    text-wrap: balance;
+  }
+}
+
 @layer base {
   :root {
     --accent-blue: #026aa2;
@@ -11,13 +39,14 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     color-scheme: light;
   }
 
   body {
     background-color: #FAFAFA;
     color: #0f172a;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    @apply font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -47,57 +76,6 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
-}
-
-/* Subtle Technical Grid Background */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-}
-
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Glassmorphic Clinical Card */
-.clinical-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.clinical-card:hover {
-  border-color: rgba(2, 106, 162, 0.35);
-  box-shadow: 0 16px 36px -12px rgba(2, 106, 162, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-}
-
-/* Typography Enhancements */
-.font-display {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.02em;
-}
-
-.font-mono {
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* Gradient Text — Non-vibecoded Clinical Precision Blue */
-.text-gradient {
-  background: linear-gradient(135deg, #026aa2 0%, #004e82 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-subtle {
-  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 /* Focus outline for accessibility */

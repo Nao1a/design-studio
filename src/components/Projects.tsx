@@ -8,6 +8,8 @@ export const Projects: React.FC = () => {
   const { siteContent, projects } = useSiteData();
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
 
+  if (!projects.length) return null;
+
   return (
     <section id="projects" className="relative py-20 lg:py-28 bg-[#f8fafc]">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">

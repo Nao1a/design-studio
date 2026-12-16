@@ -55,7 +55,7 @@ export const App: React.FC = () => {
               <Route path="/submit-proposal" element={<SubmitProposalPage />} />
               <Route path="/login" element={<AuthPage />} />
               <Route path="/register" element={<AuthPage />} />
-              <Route path="/admin/login" element={<AuthPage />} />
+              <Route path="/admin/login" element={<Navigate to="/login?tab=admin" replace />} />
               <Route path="/portal" element={<MemberPortalPage />} />
               <Route path="/member-dashboard" element={<Navigate to="/portal" replace />} />
               <Route path="/admin/*" element={<AdminDashboard />} />

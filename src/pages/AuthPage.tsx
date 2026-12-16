@@ -5,7 +5,6 @@ import {
   Shield,
   AlertCircle,
   ArrowLeft,
-  KeyRound,
   CheckCircle2,
   Clock,
   Lock,
@@ -141,13 +140,8 @@ export const AuthPage: React.FC = () => {
     }
   };
 
-  const handleAdminQuickFill = () => {
-    setAdminEmail('admin@aau-designstudio.edu.et');
-    setAdminPassword('AdminPass123!');
-  };
-
   return (
-    <div className="min-h-screen bg-[#F4F4F6] text-slate-900 flex items-center justify-center p-4 sm:p-6 lg:p-10 font-sans selection:bg-slate-900 selection:text-white">
+    <div className="min-h-screen bg-[#F4F4F6] text-slate-900 flex items-center justify-center px-4 pt-20 pb-8 sm:px-6 lg:px-10 font-sans selection:bg-slate-900 selection:text-white">
       {/* Top back navigation */}
       <div className="fixed top-5 left-5 z-20">
         <Link
@@ -160,7 +154,7 @@ export const AuthPage: React.FC = () => {
       </div>
 
       {/* Main Card Container */}
-      <div className="w-full max-w-5xl bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+      <div className="w-full max-w-5xl bg-white rounded-md border border-slate-200/90 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
         {/* Left Column: Forms */}
         <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center relative z-10 bg-white">
           {/* Studio Brand Header */}
@@ -177,7 +171,7 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {/* Portal Switcher Tabs */}
-          <div className="flex items-center p-1 bg-slate-100/90 rounded-2xl mb-6 border border-slate-200/70">
+          <div className="flex items-center p-1 bg-slate-100/90 rounded-md mb-6 border border-slate-200/70">
             <button
               type="button"
               onClick={() => {
@@ -185,7 +179,7 @@ export const AuthPage: React.FC = () => {
                 setErrorMessage('');
                 setIsPendingNotice(false);
               }}
-              className={`flex-1 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+              className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all cursor-pointer ${
                 activeTab === 'login'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -200,7 +194,7 @@ export const AuthPage: React.FC = () => {
                 setErrorMessage('');
                 setIsPendingNotice(false);
               }}
-              className={`flex-1 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+              className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all cursor-pointer ${
                 activeTab === 'register'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -215,7 +209,7 @@ export const AuthPage: React.FC = () => {
                 setErrorMessage('');
                 setIsPendingNotice(false);
               }}
-              className={`flex-1 py-2 text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'admin'
                   ? 'bg-slate-950 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -229,7 +223,7 @@ export const AuthPage: React.FC = () => {
           {/* Alert / Notice Display */}
           {errorMessage && (
             <div
-              className={`mb-5 p-4 rounded-2xl text-xs flex items-start gap-3 border ${
+              className={`mb-5 p-4 rounded-md text-xs flex items-start gap-3 border ${
                 isPendingNotice
                   ? 'bg-amber-50/80 border-amber-200 text-amber-900'
                   : 'bg-rose-50/80 border-rose-200 text-rose-900'
@@ -255,7 +249,7 @@ export const AuthPage: React.FC = () => {
           {activeTab === 'login' && (
             <div>
               <div className="mb-6">
-                <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950 tracking-tight mb-1.5">
+                <h1 className="font-display font-medium text-3xl sm:text-4xl text-slate-950 tracking-tight mb-1.5">
                   Member Sign In
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 font-normal">
@@ -274,7 +268,7 @@ export const AuthPage: React.FC = () => {
                       placeholder="Enter your email address"
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs focus:outline-none focus:border-slate-800 transition-all"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 placeholder:text-slate-500 text-base focus:outline-none focus:border-slate-800 transition-all"
                     />
                   </div>
                 </div>
@@ -291,7 +285,7 @@ export const AuthPage: React.FC = () => {
                       placeholder="••••••••"
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs focus:outline-none focus:border-slate-800 transition-all"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 placeholder:text-slate-500 text-base focus:outline-none focus:border-slate-800 transition-all"
                     />
                   </div>
                 </div>
@@ -300,7 +294,7 @@ export const AuthPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 rounded-full bg-slate-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                    className="w-full py-3 rounded-md bg-slate-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                   >
                     {loading ? 'Signing In...' : 'Sign In'}
                   </button>
@@ -342,7 +336,7 @@ export const AuthPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-left text-xs max-w-md mx-auto space-y-1.5 text-slate-700">
+                  <div className="p-4 rounded-md bg-slate-50 border border-slate-200/80 text-left text-xs max-w-md mx-auto space-y-1.5 text-slate-700">
                     <p>
                       <strong>Member Name:</strong> {regForm.name}
                     </p>
@@ -376,7 +370,7 @@ export const AuthPage: React.FC = () => {
               ) : (
                 <div>
                   <div className="mb-5">
-                    <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950 tracking-tight mb-1">
+                    <h1 className="font-display font-medium text-3xl sm:text-4xl text-slate-950 tracking-tight mb-1">
                       Member Sign Up
                     </h1>
                     <p className="text-xs text-slate-500 font-normal">
@@ -396,7 +390,7 @@ export const AuthPage: React.FC = () => {
                           placeholder="e.g. Abebe Bikila"
                           value={regForm.name}
                           onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
+                          className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
                         />
                       </div>
                     </div>
@@ -414,7 +408,7 @@ export const AuthPage: React.FC = () => {
                           placeholder="e.g. UGR/1234/12"
                           value={regForm.studentId}
                           onChange={(e) => setRegForm({ ...regForm, studentId: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
+                          className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
                         />
                       </div>
                     </div>
@@ -430,7 +424,7 @@ export const AuthPage: React.FC = () => {
                           placeholder="Enter your email address"
                           value={regForm.email}
                           onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
+                          className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
                         />
                       </div>
                     </div>
@@ -447,7 +441,7 @@ export const AuthPage: React.FC = () => {
                             placeholder="Create password"
                             value={regForm.password}
                             onChange={(e) => setRegForm({ ...regForm, password: e.target.value })}
-                            className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
+                            className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
                           />
                         </div>
                       </div>
@@ -462,13 +456,13 @@ export const AuthPage: React.FC = () => {
                             placeholder="Confirm password"
                             value={regForm.confirmPassword}
                             onChange={(e) => setRegForm({ ...regForm, confirmPassword: e.target.value })}
-                            className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
+                            className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-slate-800"
                           />
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-[11px] text-slate-600 flex items-start gap-2">
+                    <div className="p-3 rounded-md bg-slate-50 border border-slate-200/60 text-[11px] text-slate-600 flex items-start gap-2">
                       <Clock className="w-3.5 h-3.5 text-slate-700 shrink-0 mt-0.5" />
                       <span>
                         Note: After sign up, the studio administrator must verify your account before you will be able to log in.
@@ -478,7 +472,7 @@ export const AuthPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-3 rounded-full bg-slate-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                      className="w-full py-3 rounded-md bg-slate-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                     >
                       {loading ? 'Creating Account...' : 'Sign Up'}
                     </button>
@@ -509,24 +503,12 @@ export const AuthPage: React.FC = () => {
                   <Shield className="w-3 h-3 text-slate-300" />
                   Administrative Access Only
                 </div>
-                <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950 tracking-tight mb-1.5">
-                  Faculty & Admin CMS
+                <h1 className="font-display font-medium text-3xl sm:text-4xl text-slate-950 tracking-tight mb-1.5">
+                  Administrator sign in
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 font-normal">
                   Verify member accounts, evaluate student proposals, and update studio content.
                 </p>
-              </div>
-
-              {/* Institutional Quick-Fill */}
-              <div className="mb-5">
-                <button
-                  type="button"
-                  onClick={handleAdminQuickFill}
-                  className="w-full flex items-center justify-center gap-2.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100/80 text-xs font-semibold text-slate-800 transition-all cursor-pointer"
-                >
-                  <KeyRound className="w-3.5 h-3.5 text-slate-600" />
-                  <span>Auto-fill Demo Admin Login</span>
-                </button>
               </div>
 
               <form onSubmit={handleAdminLogin} className="space-y-4">
@@ -537,10 +519,10 @@ export const AuthPage: React.FC = () => {
                     <input
                       type="email"
                       required
-                      placeholder="admin@aau-designstudio.edu.et"
+                      aria-label="Admin email" autoComplete="username" placeholder="Enter your admin email"
                       value={adminEmail}
                       onChange={(e) => setAdminEmail(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs focus:outline-none focus:border-slate-800 transition-all"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 placeholder:text-slate-500 text-base focus:outline-none focus:border-slate-800 transition-all"
                     />
                   </div>
                 </div>
@@ -553,9 +535,10 @@ export const AuthPage: React.FC = () => {
                       type="password"
                       required
                       placeholder="••••••••"
+                      aria-label="Admin password" autoComplete="current-password"
                       value={adminPassword}
                       onChange={(e) => setAdminPassword(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs focus:outline-none focus:border-slate-800 transition-all"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-white border border-slate-200 text-slate-900 placeholder:text-slate-500 text-base focus:outline-none focus:border-slate-800 transition-all"
                     />
                   </div>
                 </div>
@@ -564,9 +547,9 @@ export const AuthPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 rounded-full bg-slate-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                    className="w-full py-3 rounded-md bg-slate-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                   >
-                    {loading ? 'Authenticating Admin...' : 'Sign In to Admin CMS'}
+                    {loading ? 'Signing in…' : 'Sign in'}
                   </button>
                 </div>
               </form>

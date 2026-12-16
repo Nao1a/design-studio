@@ -6,7 +6,7 @@ import { protect, requireAdmin } from '../middleware/auth.js';
 const router = express.Router();
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'supersecret_aau_biomedical_design_studio_jwt_token_2026', {
+  return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: '7d',
   });
 };

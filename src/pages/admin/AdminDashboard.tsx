@@ -620,7 +620,7 @@ export const AdminDashboard: React.FC = () => {
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-xs text-slate-900 truncate">{user?.name || 'Studio Administrator'}</p>
-              <p className="text-[11px] text-slate-400 truncate">{user?.email || 'admin@aau.edu.et'}</p>
+              <p className="text-[11px] text-slate-400 truncate">{user?.email}</p>
             </div>
           </div>
 
@@ -1263,12 +1263,7 @@ export const AdminDashboard: React.FC = () => {
                         <input
                           type="email"
                           value={siteContent.contact?.email || ''}
-                          onChange={(e) =>
-                            setSiteContent({
-                              ...siteContent,
-                              contact: { ...siteContent.contact, email: e.target.value },
-                            })
-                          }
+                          readOnly
                           className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
                         />
                       </div>
@@ -1614,7 +1609,7 @@ export const AdminDashboard: React.FC = () => {
                     Inquiries & Contact Inbox
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Live inquiries submitted via the homepage contact form, stored in MongoDB and emailed to the studio.
+                    Live inquiries submitted via the homepage contact form, with email delivery status for each message.
                   </p>
                 </div>
 

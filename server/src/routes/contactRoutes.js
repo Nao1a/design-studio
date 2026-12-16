@@ -11,21 +11,27 @@ router.post('/', async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
-    if (!name || !email || !message) {
+    if (![name, email, message].every(value => typeof value === 'string' && value.trim()) ||
+        (subject != null && typeof subject !== 'string')) {
       return res.status(400).json({ message: 'Name, email, and message are required' });
+    }
+
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email.trim()) ||
+        /[\r\n]/.test(name + email + (subject || ''))) {
+      return res.status(400).json({ message: 'Check the sender details and subject.' });
     }
 
     // Save message to MongoDB
     const newMessage = new ContactMessage({
       name: name.trim(),
       email: email.trim(),
-      subject: subject ? subject.trim() : 'Inquiry via Website',
+      subject: subject?.trim() || 'Inquiry via Website',
       message: message.trim(),
     });
 
     const saved = await newMessage.save();
 
-    // Dispatch email to design studio & admin
+    // Dispatch email to the studio mailbox
     let emailStatus = false;
     try {
       const emailRes = await sendContactNotificationEmail({
@@ -41,12 +47,12 @@ router.post('/', async (req, res) => {
         await saved.save();
       }
     } catch (mailErr) {
-      console.error('[Contact Mailer Error]', mailErr);
+      console.error('[Contact Mailer Error]', mailErr.code || mailErr.name);
     }
 
     res.status(201).json({
       success: true,
-      message: 'Your inquiry has been submitted and delivered to the AAU Design Studio team.',
+      message: emailStatus ? 'Inquiry emailed to the studio.' : 'Inquiry saved. Email notification failed.',
       id: saved._id,
       emailNotified: emailStatus,
     });

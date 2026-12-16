@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import studioLogo from '../assets/logo.jpeg';
 
 export const Navbar: React.FC = () => {
-  const { siteContent } = useSiteData();
+  const { siteContent, projects } = useSiteData();
   const { user, isAdmin } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -93,21 +93,21 @@ export const Navbar: React.FC = () => {
               />
             </div>
             <div>
-              <span className="font-display font-bold text-base tracking-tight text-slate-900 block leading-tight">
+              <span className="font-display font-semibold text-lg tracking-tight text-slate-900 block leading-tight">
                 {siteContent?.meta?.studioName?.replace('AAU ', '') || 'Biomedical'}
               </span>
               <p className="text-[12px] font-medium text-slate-500 tracking-wide">
-                AAU Design Studio
+                Addis Ababa University
               </p>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5 bg-slate-100/80 backdrop-blur-sm p-1.5 rounded-full border border-slate-200/60 shadow-inner">
+          <nav className="hidden lg:flex items-center">
             <a
               href="#hero"
               onClick={(e) => handleNavClick(e, '#hero')}
-              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 select-none ${
+              className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 select-none ${
                 isHomePage && activeSection === 'hero'
                   ? 'text-slate-950 font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -116,7 +116,7 @@ export const Navbar: React.FC = () => {
               {isHomePage && activeSection === 'hero' && (
                 <motion.div
                   layoutId="activeNavTab"
-                  className="absolute inset-0 bg-white rounded-full border border-slate-200/80 shadow-xs"
+                  className="absolute bottom-0 left-3 right-3 h-0.5 bg-sky-600"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -126,7 +126,7 @@ export const Navbar: React.FC = () => {
             <a
               href="#mission-vision"
               onClick={(e) => handleNavClick(e, '#mission-vision')}
-              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 select-none ${
+              className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 select-none ${
                 isHomePage && activeSection === 'mission-vision'
                   ? 'text-slate-950 font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -135,36 +135,38 @@ export const Navbar: React.FC = () => {
               {isHomePage && activeSection === 'mission-vision' && (
                 <motion.div
                   layoutId="activeNavTab"
-                  className="absolute inset-0 bg-white rounded-full border border-slate-200/80 shadow-xs"
+                  className="absolute bottom-0 left-3 right-3 h-0.5 bg-sky-600"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
               <span className="relative z-10">Mission</span>
             </a>
 
-            <a
-              href="#projects"
-              onClick={(e) => handleNavClick(e, '#projects')}
-              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 select-none ${
-                isHomePage && activeSection === 'projects'
-                  ? 'text-slate-950 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-              }`}
-            >
-              {isHomePage && activeSection === 'projects' && (
-                <motion.div
-                  layoutId="activeNavTab"
-                  className="absolute inset-0 bg-white rounded-full border border-slate-200/80 shadow-xs"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">Projects</span>
-            </a>
+            {projects.length > 0 && (
+              <a
+                href="#projects"
+                onClick={(e) => handleNavClick(e, '#projects')}
+                className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 select-none ${
+                  isHomePage && activeSection === 'projects'
+                    ? 'text-slate-950 font-semibold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                }`}
+              >
+                {isHomePage && activeSection === 'projects' && (
+                  <motion.div
+                    layoutId="activeNavTab"
+                    className="absolute bottom-0 left-3 right-3 h-0.5 bg-sky-600"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">Projects</span>
+              </a>
+            )}
 
             <a
               href="#team"
               onClick={(e) => handleNavClick(e, '#team')}
-              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 select-none ${
+              className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 select-none ${
                 isHomePage && activeSection === 'team'
                   ? 'text-slate-950 font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -173,7 +175,7 @@ export const Navbar: React.FC = () => {
               {isHomePage && activeSection === 'team' && (
                 <motion.div
                   layoutId="activeNavTab"
-                  className="absolute inset-0 bg-white rounded-full border border-slate-200/80 shadow-xs"
+                  className="absolute bottom-0 left-3 right-3 h-0.5 bg-sky-600"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -183,7 +185,7 @@ export const Navbar: React.FC = () => {
             {/* News Route Link */}
             <Link
               to="/news"
-              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 select-none ${
+              className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 select-none ${
                 location.pathname.startsWith('/news')
                   ? 'text-slate-950 font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -192,20 +194,20 @@ export const Navbar: React.FC = () => {
               {location.pathname.startsWith('/news') && (
                 <motion.div
                   layoutId="activeNavTab"
-                  className="absolute inset-0 bg-white rounded-full border border-slate-200/80 shadow-xs"
+                  className="absolute bottom-0 left-3 right-3 h-0.5 bg-sky-600"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
               <span className="relative z-10 flex items-center gap-1">
                 <Newspaper className="w-3 h-3" />
-                News & Dispatches
+                News
               </span>
             </Link>
 
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 select-none ${
+              className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 select-none ${
                 isHomePage && activeSection === 'contact'
                   ? 'text-slate-950 font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -214,7 +216,7 @@ export const Navbar: React.FC = () => {
               {isHomePage && activeSection === 'contact' && (
                 <motion.div
                   layoutId="activeNavTab"
-                  className="absolute inset-0 bg-white rounded-full border border-slate-200/80 shadow-xs"
+                  className="absolute bottom-0 left-3 right-3 h-0.5 bg-sky-600"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -228,7 +230,7 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   to="/portal"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-black text-white text-xs font-semibold transition-all shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-slate-900 hover:bg-black text-white text-sm font-semibold transition-all shadow-xs"
                 >
                   <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
                   <span>{isAdmin ? 'Member Workspace' : `Workspace (${user.name.split(' ')[0]})`}</span>
@@ -248,7 +250,7 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-black text-white text-xs font-semibold transition-all shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-slate-900 hover:bg-black text-white text-sm font-semibold transition-all shadow-xs"
                 >
                   <User className="w-3.5 h-3.5 text-slate-300" />
                   <span>Member Sign In</span>
@@ -266,7 +268,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <Link
               to={user ? "/portal" : "/login"}
               className="p-2 rounded-lg bg-slate-900 text-white"
@@ -293,7 +295,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200 px-4 pt-2 pb-6 shadow-xl"
+            className="lg:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200 px-4 pt-2 pb-6 shadow-xl"
           >
             <div className="flex flex-col space-y-2 pt-2">
               <a
@@ -316,16 +318,18 @@ export const Navbar: React.FC = () => {
               >
                 Mission & Vision
               </a>
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  handleNavClick(e, '#projects');
-                }}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
-              >
-                Projects
-              </a>
+              {projects.length > 0 && (
+                <a
+                  href="#projects"
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    handleNavClick(e, '#projects');
+                  }}
+                  className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Projects
+                </a>
+              )}
               <a
                 href="#team"
                 onClick={(e) => {
@@ -334,14 +338,14 @@ export const Navbar: React.FC = () => {
                 }}
                 className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
               >
-                Team & Founders
+                Team
               </a>
               <Link
                 to="/news"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-lg text-sm font-medium text-sky-700 bg-sky-50 flex items-center justify-between"
               >
-                <span>News & Dispatches</span>
+                <span>News</span>
                 <Newspaper className="w-4 h-4" />
               </Link>
               <Link
